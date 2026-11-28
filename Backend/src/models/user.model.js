@@ -28,18 +28,7 @@ const userSchema=mongoose.Schema({
     
 })
 
-userSchema.methods.generateaccessToken = function () {
-  return jwt.sign(
-    {
-      id: this._id,
-      role: this.role,
-    },
-    process.env.accessToken,
-    {
-      expiresIn: process.env.accessToken_EXPIRE,
-    }
-  );
-};
+
 
 userSchema.methods.generaterefreshToken = function () {
   return jwt.sign(
@@ -47,9 +36,9 @@ userSchema.methods.generaterefreshToken = function () {
       id: this._id,
       role: this.role,
     },
-    process.env.refreshToken,
+    process.env.REFRESHTOKEN,
     {
-      expiresIn: process.env.refreshToken_EXPIRE,
+      expiresIn: process.env.REFRESHTOKEN_EXPIRE,
     }
   );
 };
