@@ -1,7 +1,7 @@
 
 import axios from "axios";
 
-const BASE_URL = "http://localhost:8001/api/v1";
+const BASE_URL = import.meta.env.VITE_API_URL;
 
 const register = async ( {name, email, password} ) => {
   return axios.post(
