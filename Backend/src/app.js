@@ -8,13 +8,9 @@ import cors from "cors"
 dotenv.config({path:"./.env"})
 
 const app=express()
-const allowedOrigins = [
-    "http://localhost:5173",
-    "https://todo-redux-psi-three.vercel.app"
-];
 
 app.use(cors({
-    origin:allowedOrigins,
+    origin:"https://todo-redux-psi-three.vercel.app",
 
     credentials: true,
 
