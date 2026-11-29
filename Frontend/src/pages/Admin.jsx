@@ -63,9 +63,16 @@ const handleRoleChange = async (userId, role) => {
     dispatch(setLoading(true));
     const res = await updateUserRole(userId, role);
     console.log(res)
-    dispatch(setUsers(
-      users.map((user) => user._id === userId ? res.data.user : user)
-    ));
+   dispatch(setUsers(
+  users.map((user) =>
+    user._id === userId
+      ? {
+          ...res.data.user,
+          todos: res.data.todos
+        }
+      : user
+  )
+));
   } catch (error) {
     dispatch(setError(
       error.response?.data?.message || error.message
