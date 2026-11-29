@@ -93,7 +93,7 @@ export const logoutUser = asyncHandler(async (req, res) => {
       {returnDocument: 'after'},
     );
 
-    const options = {httpOnly: true, secure: true};
+    const options = {httpOnly: true, secure: true,sameSite:"none"};
     return res
       .status(200)
       .clearCookie("refreshToken", options)
