@@ -185,17 +185,18 @@ export const deleteUser = asyncHandler(async (req, res) => {
 });
 
 
-export const updateRoleController=asyncHandler(async (req,res)=>{
- try {
-     const { userId } = req.params;
+export const updateRoleController = asyncHandler(async (req, res) => {
+  const { userId } = req.params;
   const { role } = req.body;
 
-    if (role !== "user" && role !== "admin") {
+  if (role !== "user" && role !== "admin") {
     return res.status(400).json({
       message: "Invalid role"
     });
   }
-   const user = await User.findById(userId) .select("-password -refreshToken");;
+
+  const user = await User.findById(userId)
+    .select("-password -refreshToken");
 
   if (!user) {
     return res.status(404).json({
@@ -203,25 +204,23 @@ export const updateRoleController=asyncHandler(async (req,res)=>{
     });
   }
 
-   if (user._id.toString() === req.user._id.toString() && role === "user") {
+  if (
+    user._id.toString() === req.user._id.toString() &&
+    role === "user"
+  ) {
     return res.status(400).json({
       message: "You cannot remove your own admin role"
     });
   }
-  user.role = role;
 
+  user.role = role;
   await user.save();
 
-    return res.status(200).json({
+  const todos = await Todo.find({ user: userId });
+
+  return res.status(200).json({
     message: "User role updated successfully",
-    user
+    user,
+    todos
   });
-
- } catch (error) {
-   return res.status(500).json({
-      message: "Internal server error",
-      error: error.message
-    });
- }
-
-})
+});
