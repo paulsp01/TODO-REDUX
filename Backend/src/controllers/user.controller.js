@@ -74,7 +74,7 @@ export const loginUser = asyncHandler(async (req, res) => {
 
     const refreshToken = await generateToken(user._id);
     
-    const options = {httpOnly: true, secure: true};
+    const options = {httpOnly: true, secure: true,sameSite:"none"};
 
     return res
       .status(201)
