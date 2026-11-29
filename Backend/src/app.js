@@ -8,13 +8,16 @@ import cors from "cors"
 dotenv.config({path:"./.env"})
 
 const app=express()
-
+const allowOrigins=[
+    " http://localhost:5173",
+    "https://todo-redux-psi-three.vercel.app"
+]
 app.use(cors({
-    origin:"https://todo-redux-psi-three.vercel.app",
+    origin:allowOrigins,
 
     credentials: true,
 
-    methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE","OPTIONS"],
 
     allowedHeaders: ["Content-Type", "Authorization"],
 

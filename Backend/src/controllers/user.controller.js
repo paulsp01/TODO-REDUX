@@ -78,7 +78,6 @@ export const loginUser = asyncHandler(async (req, res) => {
 
     return res
       .status(201)
-     
       .cookie("refreshToken", refreshToken, options)
       .json({message: "you are logged in", user});
   } catch (error) {
