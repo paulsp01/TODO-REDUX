@@ -8,7 +8,7 @@ export const authenticate=async (req,res,next)=>{
             return res.status(401).json({message:"token not found"})
         }
 
-        const decodedToken =  jwt.verify(token, process.env.refreshToken);
+        const decodedToken =  jwt.verify(token, process.env.REFRESHTOKEN);
 
     const newUser = await User.findById(decodedToken?.id);
 
